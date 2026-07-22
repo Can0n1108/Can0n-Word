@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #FAF7F2;
+    --color-text: #3D2C1E;
+    --color-accent: #2D5A4C;
+    --color-accent-light: #3E7A68;
+    --color-gold: #D4A853;
+    --color-gold-light: #E8D5A3;
+    --color-card: #E8EDE9;
+    --color-card-hover: #DDE3DE;
+    --color-muted: #8B7E6E;
+    --color-border: #DDD5C8;
+    --color-error: #C0392B;
+    --color-success: #27AE60;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Lora', 'DM Serif Display', serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding-top: max(env(safe-area-inset-top), 24px);
+  }
+
+  input, textarea, select {
+    font-family: 'Lora', 'DM Serif Display', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'DM Sans', 'Lora', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Lora', serif;
+  }
+
+  .btn-primary {
+    @apply font-sans font-medium text-white rounded-xl px-6 py-3.5 transition-all duration-200 active:scale-95;
+    background-color: var(--color-accent);
+    min-height: 48px;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-light);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    transform: none;
+  }
+
+  .btn-gold {
+    @apply font-sans font-medium text-white rounded-xl px-6 py-3.5 transition-all duration-200 active:scale-95;
+    background-color: var(--color-gold);
+    min-height: 48px;
+  }
+
+  .btn-ghost {
+    @apply font-sans font-medium rounded-xl px-5 py-3 transition-all duration-200;
+    color: var(--color-accent);
+    background: transparent;
+  }
+
+  .card {
+    background-color: var(--color-card);
+    border-radius: 16px;
+    padding: 16px;
+    transition: background-color 0.2s;
+  }
+
+  .card:hover {
+    background-color: var(--color-card-hover);
+  }
+
+  .page-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 88px;
+    min-height: 100dvh;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 2px;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+}
